@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi San Valentín ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ff4e8a;
+}
+
+/* FONDO DE CORAZONES */
+.background-hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+.bg-heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation: floatUp linear infinite;
+    opacity:0.8;
+}
+
+@keyframes floatUp{
+    0%{
+        transform: translateY(100vh) scale(0.5);
+        opacity:1;
+    }
+    100%{
+        transform: translateY(-10vh) scale(1.2);
+        opacity:0;
+    }
+}
+
+/* CARTA */
+.card{
+    position:relative;
+    z-index:2;
+    width:520px;
+    height:620px;
+    background:white;
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 30px 70px rgba(0,0,0,0.35);
+    text-align:center;
+    animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    color:#ff4e8a;
+    margin-bottom:20px;
+}
+
+.text{
+    font-size:17px;
+    color:#444;
+    min-height:300px;
+    line-height:1.6;
+}
+
+.buttons{
+    display:none;
+    margin-top:20px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4e8a;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    margin:10px;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#noBtn{
+    position:relative;
+}
+
+/* MENSAJE FINAL */
+.success{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:rgba(255,255,255,0.95);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-size:32px;
+    color:#ff4e8a;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:1s;
+    z-index:5;
+}
+
+.big-heart{
+    font-size:60px;
+    animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+    from{transform:scale(1);}
+    to{transform:scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-hearts" id="backgroundHearts"></div>
+
+<div class="card">
+    <h1>Para Mi Amor ❤️</h1>
+    <div class="text" id="message"></div>
+
+    <div class="buttons" id="buttons">
+        <button onclick="accept()">Sí, acepto ❤️</button>
+        <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+    </div>
+</div>
+
+<div class="success" id="successMessage">
+    <div class="big-heart">💖</div>
+    <br>
+    Me harás el hombre más feliz del mundo  
+    <br><br>
+    Te amo infinitamente Mi Princesa❤️
+</div>
+
+<script>
+
+/* TEXTO CARTA */
+const text = `Desde que llegaste a mi vida, todo cambió.
+Mis días tienen más luz, mis pensamientos tienen tu nombre y mi corazón encontró su hogar en ti.
+
+En este tiempo entendí que el amor no se mide en meses, sino en emociones.
+Y contigo he sentido más de lo que imaginé posible.
+
+No quiero solo un día especial.
+Quiero todos los días contigo.
+Quiero risas, abrazos, sueños y un futuro que construyamos juntos.
+
+Si la eternidad existe, quiero que me encuentre tomándote de la mano.
+
+Y hoy quiero preguntarte algo desde lo más profundo de mi corazón…`;
+
+let i = 0;
+const message = document.getElementById("message");
+const buttons = document.getElementById("buttons");
+
+function typeWriter(){
+    if(i < text.length){
+        message.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+    } else {
+        setTimeout(()=>{
+            message.innerHTML += "<br><br><strong>¿Aceptas ser mi San Valentín y caminar conmigo hacia la eternidad? 💍❤️</strong>";
+            buttons.style.display="block";
+        },800);
+    }
+}
+
+typeWriter();
+
+/* BOTÓN NO ESCAPA */
+function moveButton(){
+    const btn = document.getElementById("noBtn");
+    btn.style.position="absolute";
+    btn.style.left = Math.random()*350 + "px";
+    btn.style.top = Math.random()*350 + "px";
+}
+
+/* BOTÓN SÍ */
+function accept(){
+    const success = document.getElementById("successMessage");
+    success.style.opacity="1";
+    success.style.pointerEvents="all";
+    explodeHearts();
+}
+
+/* EXPLOSIÓN CORAZONES */
+function explodeHearts(){
+    for(let i=0;i<80;i++){
+        createHeart(true);
+    }
+}
+
+/* CORAZONES FONDO */
+const bg = document.getElementById("backgroundHearts");
+
+function createHeart(explosion=false){
+    const heart=document.createElement("div");
+    heart.classList.add("bg-heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+    if(explosion){
+        heart.style.color="#ff4e8a";
+    }
+
+    bg.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
